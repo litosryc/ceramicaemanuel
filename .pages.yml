@@ -1,0 +1,196 @@
+media:
+  - name: images
+    label: Imágenes del sitio
+    input: assets
+    output: /ceramicaemanuel/assets
+    categories: [image]
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+  - name: documents
+    label: Documentos
+    input: assets
+    output: /ceramicaemanuel/assets
+    categories: [document]
+    extensions: [pdf]
+    rename: safe
+
+content:
+  - name: site
+    label: Información general
+    type: file
+    path: site-data.json
+    format: json
+    operations:
+      delete: false
+    fields:
+      - name: factoryPrice
+        label: Precio destacado
+        type: string
+        required: true
+        description: Ejemplo: 750 Bs el millar
+      - name: promoText
+        label: Promoción o descuento
+        type: string
+        required: true
+      - name: whatsapp
+        label: WhatsApp
+        type: string
+        required: true
+      - name: heroKicker
+        label: Texto superior de portada
+        type: string
+        required: true
+      - name: heroTitle
+        label: Título de portada
+        type: string
+        required: true
+      - name: heroHighlight
+        label: Frase destacada de portada
+        type: string
+        required: true
+      - name: heroLead
+        label: Presentación
+        type: text
+        required: true
+      - name: availabilityText
+        label: Mensaje de disponibilidad
+        type: string
+        required: true
+      - name: identityQuote
+        label: Frase institucional
+        type: text
+        required: true
+      - name: identityText1
+        label: Historia, primer párrafo
+        type: text
+        required: true
+      - name: identityText2
+        label: Historia, segundo párrafo
+        type: text
+        required: true
+      - name: productsTitle
+        label: Título de productos
+        type: string
+        required: true
+      - name: productsLead
+        label: Introducción de productos
+        type: text
+        required: true
+      - name: ctaTitle
+        label: Título de llamada final
+        type: string
+        required: true
+      - name: ctaText
+        label: Texto de llamada final
+        type: text
+        required: true
+      - name: address
+        label: Dirección
+        type: text
+        required: true
+      - name: mapsUrl
+        label: Enlace de Google Maps
+        type: string
+        required: true
+      - name: facebookUrl
+        label: Enlace de Facebook
+        type: string
+        required: true
+      - name: tiktokUrl
+        label: Enlace de TikTok
+        type: string
+        required: true
+      - name: logoImage
+        label: Logotipo
+        type: image
+        required: true
+        options:
+          media: images
+      - name: heroBackgroundImage
+        label: Fondo de portada
+        type: image
+        required: true
+        options:
+          media: images
+      - name: teamImage
+        label: Fotografía del equipo
+        type: image
+        required: true
+        options:
+          media: images
+      - name: brandBrickImage
+        label: Fotografía del ladrillo con marca
+        type: image
+        required: true
+        options:
+          media: images
+      - name: locationImage
+        label: Fotografía de ubicación
+        type: image
+        required: true
+        options:
+          media: images
+
+  - name: products
+    label: Productos y precios
+    type: file
+    path: products.json
+    format: json
+    list: true
+    operations:
+      delete: false
+    fields:
+      - name: name
+        label: Nombre del producto
+        type: string
+        required: true
+      - name: description
+        label: Descripción
+        type: text
+        required: true
+      - name: price
+        label: Precio
+        type: string
+        required: true
+      - name: unit
+        label: Unidad del precio
+        type: string
+        required: true
+        description: Ejemplo: el millar o según lote
+      - name: availability
+        label: Disponibilidad
+        type: string
+        required: true
+      - name: featured
+        label: Producto principal
+        type: boolean
+        required: true
+      - name: image
+        label: Fotografía
+        type: image
+        required: true
+        options:
+          media: images
+      - name: format
+        label: Formato
+        type: string
+        required: true
+      - name: dimensions
+        label: Dimensiones
+        type: string
+        required: true
+      - name: discountText
+        label: Descuento o condición
+        type: string
+        required: true
+
+settings:
+  content:
+    merge: true
+  commit:
+    identity: user
+    templates:
+      update: "Actualizar {path} desde el panel"
+      create: "Crear {path} desde el panel"
+      delete: "Eliminar {path} desde el panel"
+      rename: "Renombrar {oldPath} a {newPath} desde el panel"
