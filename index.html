@@ -90,6 +90,9 @@
     .side-products{display:grid;gap:14px}
     .side-card{background:white;border:1px solid var(--linea);border-radius:22px;padding:22px;box-shadow:0 12px 38px rgba(29,20,17,.08)}
     .side-card h3{margin:0 0 6px;color:var(--carbon)}
+    .side-card .availability{display:block;color:var(--verde);font-size:.73rem;font-weight:900;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px}
+    .side-card .mini-price{display:flex;justify-content:space-between;gap:12px;align-items:end;margin-top:14px;padding-top:12px;border-top:1px solid #ead6ca;color:var(--vino);font-weight:950}
+    .side-card .mini-price small{color:var(--gris);font-weight:700}
     .comparison{background:linear-gradient(135deg,#231714,#4b201a);color:white;position:relative;overflow:hidden}
     .comparison:before{content:"";position:absolute;right:-180px;top:-180px;width:520px;height:520px;background:rgba(225,123,66,.14);border-radius:50%}
     .comparison .wrap{position:relative}
@@ -121,6 +124,8 @@
     .socials{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
     footer{background:var(--carbon);color:#e9d8d0;padding:38px 0;margin-top:20px}
     footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .admin-footer{display:inline-block;margin-top:8px;color:#bda9a0;text-decoration:underline;font-size:.78rem}
+    .data-status{position:fixed;left:14px;bottom:14px;z-index:45;background:#fff4e8;color:var(--vino);border:1px solid var(--linea);padding:9px 12px;border-radius:10px;font-size:.75rem;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.12)}
     .float{position:fixed;right:18px;bottom:18px;z-index:50;background:#25d366;color:white;border-radius:999px;padding:15px 18px;font-weight:950;box-shadow:0 18px 40px rgba(0,0,0,.28)}
     .scarcity{display:inline-block;margin-top:14px;color:#ffe1d1;font-weight:900;font-size:.94rem}
     @media(max-width:980px){
@@ -153,8 +158,8 @@
 <body>
   <div class="urgency">
     <div class="wrap">
-      <span><b>Precio en fábrica:</b> 750 Bs el millar — consulte descuentos directos con el propietario.</span>
-      <span><b>WhatsApp:</b> +591 74008989</span>
+      <span><b>Precio en fábrica:</b> <span id="factoryPrice">750 Bs el millar</span> — <span id="promoText">consulte descuentos directos con el propietario.</span></span>
+      <span><b>WhatsApp:</b> <span id="topWhatsapp">+591 74008989</span></span>
     </div>
   </div>
 
@@ -162,7 +167,7 @@
     <div class="wrap">
       <nav>
         <a class="brand" href="#inicio">
-          <img src="assets/logo.jpg" alt="Logo Cerámica Emanuel">
+          <img id="siteLogo" src="assets/logo.jpg" alt="Logo Cerámica Emanuel">
           <span>MANUEL<br><small>CERÁMICA EMANUEL</small></span>
         </a>
         <div class="menu">
@@ -172,23 +177,23 @@
           <a href="#galeria">Galería</a>
           <a href="#ubicacion">Ubicación</a>
         </div>
-        <a class="btn btn-red" href="https://wa.me/59174008989?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20web%20de%20Cer%C3%A1mica%20Emanuel.%20Quiero%20cotizar%20ladrillos%20para%20mi%20obra." target="_blank" rel="noopener">Cotizar ahora</a>
+        <a class="btn btn-red js-whatsapp" data-message="Hola, vengo de la página web de Cerámica Emanuel. Quiero cotizar ladrillos para mi obra." href="https://wa.me/59174008989" target="_blank" rel="noopener">Cotizar ahora</a>
       </nav>
     </div>
   </header>
 
   <main id="inicio">
-    <section class="hero">
+    <section class="hero" id="heroSection">
       <div class="wrap">
         <div>
-          <div class="kicker">Fábrica de ladrillos en Achocalla, La Paz</div>
-          <h1>No compres solo ladrillo. <span>Compra tranquilidad para tu obra.</span></h1>
-          <p class="lead">Cuando una pared se levanta, no se ve solamente material: se ve inversión, esfuerzo familiar y futuro. En Cerámica Emanuel fabricamos ladrillos para construir con confianza, resistencia y propósito.</p>
+          <div class="kicker" id="heroKicker">Fábrica de ladrillos en Achocalla, La Paz</div>
+          <h1><span id="heroTitle">No compres solo ladrillo.</span> <span id="heroHighlight">Compra tranquilidad para tu obra.</span></h1>
+          <p class="lead" id="heroLead">Cuando una pared se levanta, no se ve solamente material: se ve inversión, esfuerzo familiar y futuro. En Cerámica Emanuel fabricamos ladrillos para construir con confianza, resistencia y propósito.</p>
           <div style="display:flex;gap:14px;flex-wrap:wrap">
-            <a class="btn btn-red" href="https://wa.me/59174008989?text=Hola%2C%20quiero%20saber%20si%20hay%20disponibilidad%20de%20ladrillo%20de%20primera%206%20huecos%20y%20si%20aplica%20descuento%20por%20cantidad." target="_blank" rel="noopener">Ver disponibilidad por WhatsApp</a>
+            <a class="btn btn-red js-whatsapp" data-message="Hola, quiero saber si hay disponibilidad de ladrillo de primera 6 huecos y si aplica descuento por cantidad." href="https://wa.me/59174008989" target="_blank" rel="noopener">Ver disponibilidad por WhatsApp</a>
             <a class="btn btn-white" href="#comparativo">Ver respaldo técnico</a>
           </div>
-          <span class="scarcity">Antes de decidir por precio, compare resistencia, peso y respaldo.</span>
+          <span class="scarcity" id="availabilityText">Antes de decidir por precio, compare resistencia, peso y respaldo.</span>
           <div class="proofbar">
             <div class="proof"><strong>6 MPa</strong><span>resistencia a compresión ensayada</span></div>
             <div class="proof"><strong>11,9%</strong><span>absorción de agua reportada</span></div>
@@ -196,13 +201,13 @@
           </div>
         </div>
         <div class="hero-panel">
-          <img src="assets/producto-principal.jpg" alt="Ladrillos Cerámica Emanuel">
+          <img id="heroProductImage" src="assets/producto-principal.jpg" alt="Ladrillos Cerámica Emanuel">
           <div class="price-card">
             <div>
-              <h3>Ladrillo de Primera 6 huecos rayado</h3>
-              <div class="note">14 × 9.5 × 23.5 cm | Venta directa en fábrica</div>
+              <h3 id="heroProductName">Ladrillo de Primera 6 huecos rayado</h3>
+              <div class="note" id="heroProductNote">14 × 9.5 × 23.5 cm | Venta directa en fábrica</div>
             </div>
-            <div class="price">750 Bs</div>
+            <div class="price" id="heroProductPrice">750 Bs</div>
           </div>
         </div>
       </div>
@@ -211,15 +216,15 @@
     <section id="calidad">
       <div class="wrap split">
         <div class="photo-stack">
-          <img class="a" src="assets/equipo-actual.png" alt="Equipo Cerámica Emanuel">
-          <img class="b" src="assets/ladrillo-marca.jpg" alt="Ladrillo con marca Cerámica Emanuel">
+          <img class="a" id="teamImage" src="assets/equipo-actual.png" alt="Equipo Cerámica Emanuel">
+          <img class="b" id="brandBrickImage" src="assets/ladrillo-marca.jpg" alt="Ladrillo con marca Cerámica Emanuel">
         </div>
         <div class="message-card">
           <div class="eyebrow">Nuestra identidad</div>
-          <p class="quote">“Cerámica Emanuel” es una fábrica de ladrillos para dar Gloria a Dios.</p>
-          <p>Detrás de cada millar hay una familia, un equipo de trabajo y una convicción: producir con responsabilidad, atender con seriedad y entregar un ladrillo que ayude a construir hogares, negocios y proyectos que permanezcan.</p>
-          <p>Por eso no vendemos solamente por precio. Vendemos confianza, respaldo y trato directo. Si usted está levantando una obra, merece saber qué está comprando antes de invertir.</p>
-          <a class="btn btn-red" href="https://wa.me/59174008989?text=Hola%2C%20quiero%20comprar%20ladrillos%20y%20recibir%20orientaci%C3%B3n%20directa%20del%20propietario." target="_blank" rel="noopener">Hablar con el propietario</a>
+          <p class="quote" id="identityQuote">“Cerámica Emanuel” es una fábrica de ladrillos para dar Gloria a Dios.</p>
+          <p id="identityText1">Detrás de cada millar hay una familia, un equipo de trabajo y una convicción: producir con responsabilidad, atender con seriedad y entregar un ladrillo que ayude a construir hogares, negocios y proyectos que permanezcan.</p>
+          <p id="identityText2">Por eso no vendemos solamente por precio. Vendemos confianza, respaldo y trato directo. Si usted está levantando una obra, merece saber qué está comprando antes de invertir.</p>
+          <a class="btn btn-red js-whatsapp" data-message="Hola, quiero comprar ladrillos y recibir orientación directa del propietario." href="https://wa.me/59174008989" target="_blank" rel="noopener">Hablar con el propietario</a>
         </div>
       </div>
     </section>
@@ -228,24 +233,24 @@
       <div class="wrap">
         <div class="section-head">
           <div class="eyebrow">Productos</div>
-          <h2>El ladrillo correcto puede ahorrarte problemas mañana</h2>
-          <p>Elija según el tipo de obra, presupuesto y necesidad. Consulte disponibilidad antes de trasladarse a fábrica.</p>
+          <h2 id="productsTitle">El ladrillo correcto puede ahorrarte problemas mañana</h2>
+          <p id="productsLead">Elija según el tipo de obra, presupuesto y necesidad. Consulte disponibilidad antes de trasladarse a fábrica.</p>
         </div>
         <div class="products">
-          <div class="main-product">
-            <img src="assets/ladrillo-cerca.jpg" alt="Ladrillo de primera 6 huecos">
+          <div class="main-product" id="mainProduct">
+            <img id="mainProductImage" src="assets/ladrillo-cerca.jpg" alt="Ladrillo de primera 6 huecos">
             <div class="body">
-              <h3>Ladrillo de Primera 6 huecos rayado</h3>
-              <p>Producto principal para clientes que buscan mejor presentación, resistencia y confianza para su construcción.</p>
+              <h3 id="mainProductName">Ladrillo de Primera 6 huecos rayado</h3>
+              <p id="mainProductDescription">Producto principal para clientes que buscan mejor presentación, resistencia y confianza para su construcción.</p>
               <div class="specgrid">
-                <div class="spec"><b>6 huecos</b><span>Rayado</span></div>
-                <div class="spec"><b>14 × 9.5 × 23.5</b><span>cm</span></div>
-                <div class="spec"><b>750 Bs</b><span>el millar</span></div>
-                <div class="spec"><b>Descuentos</b><span>por consulta</span></div>
+                <div class="spec"><b id="mainProductFormat">6 huecos · Rayado</b><span>Formato</span></div>
+                <div class="spec"><b id="mainProductDimensions">14 × 9.5 × 23.5 cm</b><span>Dimensiones</span></div>
+                <div class="spec"><b id="mainProductPrice">750 Bs</b><span id="mainProductUnit">el millar</span></div>
+                <div class="spec"><b id="mainProductDiscount">Descuentos por consulta</b><span id="mainProductAvailability">Disponible</span></div>
               </div>
             </div>
           </div>
-          <div class="side-products">
+          <div class="side-products" id="sideProducts">
             <div class="side-card"><h3>Ladrillo Segunda</h3><p>Opción para obras que buscan economía sin dejar de comprar en fábrica.</p></div>
             <div class="side-card"><h3>Ladrillo Fundido</h3><p>Disponible según producción. Consulte lote, precio y uso recomendado.</p></div>
             <div class="side-card"><h3>Ladrillo Mitades</h3><p>Práctico para ajustes, remates y trabajos complementarios.</p></div>
@@ -302,7 +307,7 @@
           </table>
           <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px">
             <a class="btn btn-red" href="assets/informe-comparativo-ceramica-emanuel.pdf" target="_blank" rel="noopener">Abrir informe comparativo</a>
-            <a class="btn btn-line" href="https://wa.me/59174008989?text=Hola%2C%20le%C3%AD%20el%20comparativo%20de%20calidad%20y%20quiero%20cotizar%20ladrillo%20de%20primera." target="_blank" rel="noopener">Cotizar con respaldo</a>
+            <a class="btn btn-line js-whatsapp" data-message="Hola, leí el comparativo de calidad y quiero cotizar ladrillo de primera." href="https://wa.me/59174008989" target="_blank" rel="noopener">Cotizar con respaldo</a>
           </div>
           <p class="note">El informe de laboratorio reporta resultados de muestras/probetas ensayadas. Para decisiones técnicas de obra, consulte también con su profesional responsable.</p>
         </div>
@@ -330,10 +335,10 @@
       <div class="wrap">
         <div class="cta-box">
           <div>
-            <h2>Una mala compra se nota cuando la obra ya está levantada.</h2>
-            <p>Consulte ahora disponibilidad, descuentos y coordinación. Mejor decidir con información que corregir después.</p>
+            <h2 id="ctaTitle">Una mala compra se nota cuando la obra ya está levantada.</h2>
+            <p id="ctaText">Consulte ahora disponibilidad, descuentos y coordinación. Mejor decidir con información que corregir después.</p>
           </div>
-          <a class="btn btn-white" href="https://wa.me/59174008989?text=Hola%2C%20quiero%20reservar%20o%20cotizar%20ladrillos%20para%20mi%20obra.%20%C2%BFHay%20disponibilidad%20hoy%3F" target="_blank" rel="noopener">Consultar disponibilidad</a>
+          <a class="btn btn-white js-whatsapp" data-message="Hola, quiero reservar o cotizar ladrillos para mi obra. ¿Hay disponibilidad hoy?" href="https://wa.me/59174008989" target="_blank" rel="noopener">Consultar disponibilidad</a>
         </div>
       </div>
     </section>
@@ -343,15 +348,15 @@
         <div class="loc-card">
           <div class="eyebrow">Ubicación</div>
           <h2>Visítenos en fábrica</h2>
-          <p><strong>Dirección:</strong> Zona Bajo Alpacona, Av. Final Buenos Aires #3060, Achocalla, Bolivia.</p>
-          <p><strong>WhatsApp:</strong> +591 74008989</p>
+          <p><strong>Dirección:</strong> <span id="address">Zona Bajo Alpacona, Av. Final Buenos Aires #3060, Achocalla, Bolivia.</span></p>
+          <p><strong>WhatsApp:</strong> <span id="locationWhatsapp">+591 74008989</span></p>
           <div class="socials">
-            <a class="btn btn-red" href="https://maps.app.goo.gl/XP9nSNfFYUKC7vFY9" target="_blank" rel="noopener">Ver ubicación</a>
-            <a class="btn btn-line" href="https://www.facebook.com/CeramicaEmanuel" target="_blank" rel="noopener">Facebook</a>
-            <a class="btn btn-line" href="https://www.tiktok.com/@ceramicaemanuel" target="_blank" rel="noopener">TikTok</a>
+            <a class="btn btn-red" id="mapsLink" href="https://maps.app.goo.gl/XP9nSNfFYUKC7vFY9" target="_blank" rel="noopener">Ver ubicación</a>
+            <a class="btn btn-line" id="facebookLink" href="https://www.facebook.com/CeramicaEmanuel" target="_blank" rel="noopener">Facebook</a>
+            <a class="btn btn-line" id="tiktokLink" href="https://www.tiktok.com/@ceramicaemanuel" target="_blank" rel="noopener">TikTok</a>
           </div>
         </div>
-        <div class="loc-visual">Bajo Alpacona · Achocalla</div>
+        <div class="loc-visual" id="locationVisual">Bajo Alpacona · Achocalla</div>
       </div>
     </section>
   </main>
@@ -359,10 +364,123 @@
   <footer>
     <div class="wrap">
       <div><strong>Cerámica Emanuel</strong><br>Fábrica de ladrillos para dar Gloria a Dios.</div>
-      <div>Zona Bajo Alpacona, Av. Final Buenos Aires #3060<br>Achocalla, Bolivia · +591 74008989</div>
+      <div><span id="footerAddress">Zona Bajo Alpacona, Av. Final Buenos Aires #3060, Achocalla, Bolivia.</span><br><span id="footerWhatsapp">+591 74008989</span><br><a class="admin-footer" href="admin.html">Administrar contenido</a></div>
     </div>
   </footer>
 
-  <a class="float" href="https://wa.me/59174008989?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20web%20de%20Cer%C3%A1mica%20Emanuel.%20Quiero%20cotizar%20ladrillos%20para%20mi%20obra." target="_blank" rel="noopener">WhatsApp: cotizar ahora</a>
+  <a class="float js-whatsapp" data-message="Hola, vengo de la página web de Cerámica Emanuel. Quiero cotizar ladrillos para mi obra." href="https://wa.me/59174008989" target="_blank" rel="noopener">WhatsApp: cotizar ahora</a>
+
+  <script>
+    (() => {
+      const byId = (id) => document.getElementById(id);
+      const setText = (id, value) => { if (value && byId(id)) byId(id).textContent = value; };
+      const setImage = (id, value) => { if (value && byId(id)) byId(id).src = value; };
+      const safeUrl = (value) => {
+        try {
+          const url = new URL(value, window.location.href);
+          return ['http:', 'https:'].includes(url.protocol) ? url.href : '#';
+        } catch { return '#'; }
+      };
+      const whatsappUrl = (phone, message) => `https://wa.me/${String(phone || '').replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
+
+      function applySite(site) {
+        setText('factoryPrice', site.factoryPrice);
+        setText('promoText', site.promoText);
+        setText('topWhatsapp', site.whatsapp);
+        setText('locationWhatsapp', site.whatsapp);
+        setText('footerWhatsapp', site.whatsapp);
+        setText('heroKicker', site.heroKicker);
+        setText('heroTitle', site.heroTitle);
+        setText('heroHighlight', site.heroHighlight);
+        setText('heroLead', site.heroLead);
+        setText('availabilityText', site.availabilityText);
+        setText('identityQuote', site.identityQuote);
+        setText('identityText1', site.identityText1);
+        setText('identityText2', site.identityText2);
+        setText('productsTitle', site.productsTitle);
+        setText('productsLead', site.productsLead);
+        setText('ctaTitle', site.ctaTitle);
+        setText('ctaText', site.ctaText);
+        setText('address', site.address);
+        setText('footerAddress', site.address);
+        setImage('siteLogo', site.logoImage);
+        setImage('teamImage', site.teamImage);
+        setImage('brandBrickImage', site.brandBrickImage);
+        if (site.heroBackgroundImage) {
+          byId('heroSection').style.background = `radial-gradient(circle at 73% 27%,rgba(225,123,66,.35),transparent 35%),linear-gradient(90deg,rgba(29,20,17,.94),rgba(93,23,31,.78),rgba(29,20,17,.2)),url("${safeUrl(site.heroBackgroundImage)}") center/cover no-repeat`;
+        }
+        if (site.locationImage) {
+          byId('locationVisual').style.background = `linear-gradient(0deg,rgba(29,20,17,.7),rgba(29,20,17,.08)),url("${safeUrl(site.locationImage)}") center/cover no-repeat`;
+        }
+        byId('mapsLink').href = safeUrl(site.mapsUrl);
+        byId('facebookLink').href = safeUrl(site.facebookUrl);
+        byId('tiktokLink').href = safeUrl(site.tiktokUrl);
+        document.querySelectorAll('.js-whatsapp').forEach((link) => {
+          link.href = whatsappUrl(site.whatsapp, link.dataset.message || 'Hola, quiero cotizar ladrillos.');
+        });
+      }
+
+      function renderProducts(products) {
+        if (!Array.isArray(products) || !products.length) return;
+        const featured = products.find((product) => product.featured) || products[0];
+        setImage('heroProductImage', featured.image);
+        setText('heroProductName', featured.name);
+        setText('heroProductNote', `${featured.dimensions || ''} | ${featured.unit || ''}`);
+        setText('heroProductPrice', featured.price);
+        setImage('mainProductImage', featured.image);
+        setText('mainProductName', featured.name);
+        setText('mainProductDescription', featured.description);
+        setText('mainProductFormat', featured.format);
+        setText('mainProductDimensions', featured.dimensions);
+        setText('mainProductPrice', featured.price);
+        setText('mainProductUnit', featured.unit);
+        setText('mainProductDiscount', featured.discountText);
+        setText('mainProductAvailability', featured.availability);
+
+        const side = byId('sideProducts');
+        side.replaceChildren();
+        products.filter((product) => product !== featured).forEach((product) => {
+          const card = document.createElement('div');
+          card.className = 'side-card';
+          const availability = document.createElement('span');
+          availability.className = 'availability';
+          availability.textContent = product.availability || 'Por consulta';
+          const title = document.createElement('h3');
+          title.textContent = product.name;
+          const description = document.createElement('p');
+          description.textContent = product.description;
+          const price = document.createElement('div');
+          price.className = 'mini-price';
+          const amount = document.createElement('span');
+          amount.textContent = product.price;
+          const unit = document.createElement('small');
+          unit.textContent = product.unit;
+          price.append(amount, unit);
+          card.append(availability, title, description, price);
+          side.append(card);
+        });
+      }
+
+      Promise.all([
+        fetch(`site-data.json?v=${Date.now()}`, { cache: 'no-store' }).then((response) => {
+          if (!response.ok) throw new Error('No se pudo cargar la información general.');
+          return response.json();
+        }),
+        fetch(`products.json?v=${Date.now()}`, { cache: 'no-store' }).then((response) => {
+          if (!response.ok) throw new Error('No se pudo cargar el catálogo.');
+          return response.json();
+        })
+      ]).then(([site, products]) => {
+        applySite(site);
+        renderProducts(products);
+      }).catch((error) => {
+        console.error(error);
+        const notice = document.createElement('div');
+        notice.className = 'data-status';
+        notice.textContent = 'Mostrando la información guardada en la página.';
+        document.body.append(notice);
+      });
+    })();
+  </script>
 </body>
 </html>
