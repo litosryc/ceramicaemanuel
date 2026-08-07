@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Ladrillo de Primera 6 huecos rayado",
+    "description": "Producto principal para clientes que buscan mejor presentación, resistencia y confianza para su construcción.",
+    "price": "750 Bs",
+    "unit": "el millar",
+    "availability": "Disponible",
+    "featured": true,
+    "image": "/ceramicaemanuel/assets/ladrillo-cerca.jpg",
+    "format": "6 huecos · Rayado",
+    "dimensions": "14 × 9.5 × 23.5 cm",
+    "discountText": "Descuentos por consulta"
+  },
+  {
+    "name": "Ladrillo Segunda",
+    "description": "Opción para obras que buscan economía sin dejar de comprar en fábrica.",
+    "price": "Consultar",
+    "unit": "según lote",
+    "availability": "Por consulta",
+    "featured": false,
+    "image": "/ceramicaemanuel/assets/producto-principal.jpg",
+    "format": "6 huecos",
+    "dimensions": "Consultar",
+    "discountText": "Venta directa"
+  },
+  {
+    "name": "Ladrillo Fundido",
+    "description": "Disponible según producción. Consulte lote, precio y uso recomendado.",
+    "price": "Consultar",
+    "unit": "según lote",
+    "availability": "Producción variable",
+    "featured": false,
+    "image": "/ceramicaemanuel/assets/ladrillo-marca.jpg",
+    "format": "Según producción",
+    "dimensions": "Consultar",
+    "discountText": "Venta directa"
+  },
+  {
+    "name": "Ladrillo Mitades",
+    "description": "Práctico para ajustes, remates y trabajos complementarios.",
+    "price": "Consultar",
+    "unit": "según lote",
+    "availability": "Por consulta",
+    "featured": false,
+    "image": "/ceramicaemanuel/assets/ladrillo-cerca.jpg",
+    "format": "Mitades",
+    "dimensions": "Consultar",
+    "discountText": "Venta directa"
+  },
+  {
+    "name": "Ladrillo Chocolates",
+    "description": "Consulte disponibilidad y condiciones directas por WhatsApp.",
+    "price": "Consultar",
+    "unit": "según lote",
+    "availability": "Por consulta",
+    "featured": false,
+    "image": "/ceramicaemanuel/assets/muro-ladrillos.jpg",
+    "format": "Chocolates",
+    "dimensions": "Consultar",
+    "discountText": "Venta directa"
+  }
+]
