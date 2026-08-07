@@ -27,7 +27,7 @@ content:
         label: Precio destacado
         type: string
         required: true
-        description: Ejemplo: 750 Bs el millar
+        description: "Ejemplo: 750 Bs el millar"
       - name: promoText
         label: Promoción o descuento
         type: string
@@ -156,7 +156,7 @@ content:
         label: Unidad del precio
         type: string
         required: true
-        description: Ejemplo: el millar o según lote
+        description: "Ejemplo: el millar o según lote"
       - name: availability
         label: Disponibilidad
         type: string
